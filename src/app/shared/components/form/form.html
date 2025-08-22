@@ -1,0 +1,107 @@
+<section>
+  <form [formGroup]="fb" (submit)="submitForm()">
+    <h3>Datos Personales</h3>
+    <div>
+      <div>
+        <input type="file" formControlName="imagen" />
+      </div>
+      <div>
+        <label for="">Nombre de usuario</label>
+        <input type="text" formControlName="userName" />
+      </div>
+      <div>
+        <label for="">Nombre</label>
+        <input type="text" formControlName="nombre" />
+      </div>
+      <div>
+        <label for="">Apellido Paterno</label>
+        <input type="text" formControlName="apellidoPaterno" />
+      </div>
+      <div>
+        <label for="">Apellido Materno</label>
+        <input type="text" formControlName="apellidoMaterno" />
+      </div>
+      <div>
+        <label for="">Correo</label>
+        <input type="text" formControlName="correo" />
+      </div>
+      <div>
+        <label for="">Contraseña</label>
+        <input type="text" formControlName="contraseña" />
+      </div>
+      <div>
+        <label for="">Telefono</label>
+        <input type="text" formControlName="telefono" />
+      </div>
+      <div>
+        <label for="">Sexo</label>
+
+        <label for="">Hombre</label>
+        <input type="radio" formControlName="sexo" value="H" />
+
+        <label for="">Mujer</label>
+        <input type="radio" formControlName="sexo" value="M" />
+      </div>
+      <div>
+        <label for="">Fecha de nacimiento</label>
+        <input type="date" formControlName="fechaDeNacimiento" />
+      </div>
+    </div>
+    @if(estaLogueado()){
+      <div>
+        <label for="">Rol</label>
+        <input type="text" formControlName="rol" />
+      </div>
+    }
+    <h3>Direccion</h3>
+    <div>
+      <div>
+        <label for="">Calle</label>
+        <input type="text" formControlName="calle" />
+      </div>
+      <div>
+        <label for="">Numero de Interior</label>
+        <input type="text" formControlName="numeroInterior" />
+      </div>
+      <div>
+        <label for="">Numero de exterior</label>
+        <input type="text" formControlName="numeroExterior" />
+      </div>
+    </div>
+
+    <div>
+      <app-select
+        [datos]="estado() ?? []"
+        textoLabel="Estados"
+        valueField="idEstado"
+        displayField="nombre"
+        (selected)="estadoSeleccionado.set($event)"
+      />
+    </div>
+    <div>
+      <app-select
+        [datos]="municipio()"
+        textoLabel="Municipio"
+        valueField="idMunicipio"
+        displayField="nombre"
+        [showDefaultOption]="!municipioSeleccionado()"
+        (selected)="municipioSeleccionado.set($event)"
+      />
+    </div>
+    <div>
+      <app-select
+        [datos]="colonia()"
+        textoLabel="Colonia"
+        valueField="IdColonia"
+        displayField="nombre"
+        formControlName="colonia"
+        [showDefaultOption]="!coloniaSeleccionada()"
+        (selected)="coloniaSeleccionada.set($event)"
+      />
+    </div>
+    <div>
+      <button>Emviar</button>
+      <button [routerLink]="regresar()">Regresar</button>
+    </div>
+  </form>
+</section>

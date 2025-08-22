@@ -1,0 +1,16 @@
+<section>
+    <form action="" [formGroup]="fb" (submit)="enviarLogin()">
+        <div>
+            <label for="">Correo</label>
+            <input type="text" formControlName="correo">
+        </div>
+        <div>
+            <label for="">Contraseña</label>
+            <input type="text" formControlName="contraseña">
+        </div>
+        <div>
+            <button>Registrarse</button>
+            <a [routerLink]="'/registro'">Registrarse</a>
+        </div>
+    </form>
+</section>

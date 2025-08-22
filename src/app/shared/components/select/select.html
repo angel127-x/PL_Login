@@ -1,0 +1,29 @@
+    <!-- <mat-form-field>
+      <mat-label>{{ textoLabel() }}</mat-label>
+      <mat-select
+        (selectionChange)="selected.emit($event.value)"
+      >
+        @if (showDefaultOption()) {
+          <mat-option [value]="null">{{ defaultOptionText() }}</mat-option>
+        }
+        @for (dato of datos(); track $index) {
+          <mat-option [value]="getValue(dato)">{{ getDisplayText(dato) }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field> -->
+
+    <mat-form-field>
+  <mat-label>{{ textoLabel() }}</mat-label>
+  <mat-select
+    [disabled]="disabled"
+    [(ngModel)]="value"
+    (selectionChange)="onSelectionChange($event.value)"
+  >
+    @if (showDefaultOption()) {
+      <mat-option [value]="null">{{ defaultOptionText() }}</mat-option>
+    }
+    @for (dato of datos(); track $index) {
+      <mat-option [value]="getValue(dato)">{{ getDisplayText(dato) }}</mat-option>
+    }
+  </mat-select>
+</mat-form-field>

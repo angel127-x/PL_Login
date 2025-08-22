@@ -1,0 +1,38 @@
+<section>
+  <table>
+    <thead>
+      <tr>
+        @if(tieneRol(['Administrador'])){
+          <td>Editar</td>
+        }
+        <td>Imagen</td>
+        <td>UserName</td>
+        <td>Nombre</td>
+        <td>Apell</td>
+        <td>Apell</td>
+        <td>Telefono</td>
+        <td>Sexo</td>
+        <td>Fecha de nacimiento</td>
+        <td>Rol</td>
+      </tr>
+    </thead>
+    <tbody>
+      @for (usuario of listaUsuario() ; track $index) {
+      <tr>
+        @if(tieneRol(['Administrador'])){
+          <td><a [routerLink]="['/usuario/form', usuario.idUsuario]">editar</a></td>
+        }
+        <td>{{usuario.imagen}}</td>
+        <td>{{usuario.userName}}</td>
+        <td>{{usuario.nombre}}</td>
+        <td>{{usuario.apellidoPaterno}}</td>
+        <td>{{usuario.apellidoMaterno}}</td>
+        <td>{{usuario.telefono}}</td>
+        <td>{{usuario.sexo}}</td>
+        <td>{{usuario.fechaDeNacimiento}}</td>
+        <td>{{usuario.auth.rol.nombreRol}}</td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</section>
